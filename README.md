@@ -1,64 +1,61 @@
 # 🚀 Antigravity Kit
 
-> **The Autonomous Development Engine for AI Agents.**
+**The Autonomous Development Engine for AI Agents.**
 
-Antigravity Kit is a comprehensive framework designed to empower AI agents with advanced capabilities, specialist roles, and a bulletproof CI/CD pipeline. It transforms a standard repository into an autonomous development environment.
+Framework completo para capacitar agentes de IA com capacidades avançadas, papéis especializados e um pipeline CI/CD robusto. Transforma um repositório padrão em um ambiente de desenvolvimento autônomo.
 
-## 🏗️ Core Components
+## 🏗️ Componentes Principais
 
-- **20 Specialist Agents:** Role-based personas (DevOps, Security, UX, Backend, etc.).
-- **36 Skills:** Domain-specific knowledge modules loaded on-demand.
-- **Sentinel 5.3:** A persistent monitor that detects failures, triggers self-healing, and manages PR merges automatically.
-- **ag-check:** The mandatory local validation suite that mimics production gates.
+- **20 Agentes Especialistas:** Personas baseadas em papéis (DevOps, Security, UX, Backend, etc.)
+- **36 Skills:** Módulos de conhecimento específicos carregados sob demanda
+- **Sentinel 5.3:** Monitor persistente que detecta falhas, aciona auto-cura e gerencia merges de PR automaticamente
+- **ag-check:** Suite de validação local obrigatória que simula os gates de produção
 
-## 🛠️ The Antigravity Pipeline (Mandatory Flow)
+## 🛠️ Pipeline Antigravity (Fluxo Obrigatório)
 
-1. **Isolation:** Develop in a feature branch.
-2. **Local Validation:** Run `ag-check`. It performs build, starts the server, and executes a 14-check verification suite (Security, Performance, SEO, UX, etc.).
-3. **Synchronization:** Commit and push to a Pull Request.
-4. **Autonomous Review:** Sentinel monitors the CI status on GitHub.
-5. **Auto-Merge:** If all checks pass, Sentinel automatically merges the PR and deletes the branch.
-6. **Auto-Healing:** If the pipeline fails or a runtime error occurs, Sentinel triggers an agent to diagnose and fix the issue.
+1. **Isolamento:** Desenvolva em uma feature branch
+2. **Validação Local:** Execute `ag-check` — build, start do servidor e 14 verificações (Security, Performance, SEO, UX, etc.)
+3. **Sincronização:** Commit e push para um Pull Request
+4. **Revisão Autônoma:** Sentinel monitora o status do CI no GitHub
+5. **Auto-Merge:** Se todos os checks passam, Sentinel faz merge automático e deleta a branch
+6. **Auto-Healing:** Se o pipeline falhar, Sentinel aciona um agente para diagnosticar e corrigir
 
-## 📥 Installation & Setup
+## 📥 Instalação
 
-To integrate a new project into the Antigravity Pipeline:
+```bash
+git clone https://github.com/marcuslinhares/antigravity-kit.git .agent
+```
 
-1. **Clone the Kit:**
-   ```bash
-   git clone https://github.com/marcuslinhares/antigravity-kit.git .agent
-   ```
-2. **Configure the Project:**
-   Create an `.ag-config.json` in your project root:
-   ```json
-   {
-     "project_name": "my-app",
-     "stack": "nodejs",
-     "build_command": "npm run build",
-     "start_command": "npm start",
-     "health_url": "http://localhost:3000",
-     "verification_suite": "python3 .agent/scripts/verify_all.py . --url http://localhost:3000"
-   }
-   ```
-3. **Register in Sentinel:**
-   Add the repository to `/home/administrator/.agent/sentinel/monitored_repos.json`.
+Crie um `.ag-config.json` no seu projeto:
+```json
+{
+  "project_name": "my-app",
+  "stack": "nodejs",
+  "build_command": "npm run build",
+  "start_command": "npm start",
+  "health_url": "http://localhost:3000",
+  "verification_suite": "python3 .agent/scripts/verify_all.py . --url http://localhost:3000"
+}
+```
 
-## 🤖 Specialist Agents
+## 🤖 Agentes Especialistas
 
-| Role | Focus |
-| --- | --- |
-| `orchestrator` | Coordination and task routing |
-| `devops-engineer` | CI/CD, Docker, Infrastructure |
-| `security-auditor` | Vulnerability scanning and hardening |
-| `performance-optimizer` | Core Web Vitals and speed |
-| `frontend-specialist` | UI/UX and Accessibility |
+| Papel | Foco |
+|---|---|
+| `orchestrator` | Coordenação e roteamento de tarefas |
+| `devops-engineer` | CI/CD, Docker, Infraestrutura |
+| `security-auditor` | Scan de vulnerabilidades e hardening |
+| `performance-optimizer` | Core Web Vitals e velocidade |
+| `frontend-specialist` | UI/UX e Acessibilidade |
 
-## 🛡️ Sentinel Capabilities
+## 🛡️ Capacidades do Sentinel
+- Monitoramento de runs e PRs no GitHub
+- Monitoramento local de logs Docker e health checks
+- Infra-healing automático (Prisma, Permissões, Docker)
+- Escalation para "Diagnostic Mode" ou "Emergency Rollback"
 
-- **GitHub Monitoring:** Watches runs and PRs across multiple repos.
-- **Local Monitoring:** Tails Docker logs and performs health checks.
-- **Infra-Healing:** Automatically fixes common infra issues (Prisma, Permissions, Docker).
-- **Escalation:** If an error persists, it escalates to "Diagnostic Mode" or performs an "Emergency Rollback".
+## 🔗 Projetos Gerados
+- [AutoLegal MicroSaaS](https://github.com/marcuslinhares/autolegal-microsaas) — Gerador de documentos legais via AI
 
 ---
 *Maintained by the Antigravity Agent Collective.*
